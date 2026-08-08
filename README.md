@@ -103,7 +103,12 @@ The website is configured for static export and can be deployed to:
 - AWS S3
 - Any static hosting service
 
-Simply run `npm run build` and deploy the contents of the `out` directory.
+Use the correct build command for your target:
+
+- Custom domain (example: timbersouq.com): `npm run build:domain`
+- GitHub Pages project site (example: username.github.io/timbersouq): `npm run build:gh-pages`
+
+After building, deploy the contents of the `out` directory.
 
 ## 📞 Contact Information
 
