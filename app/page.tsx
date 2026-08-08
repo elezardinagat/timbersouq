@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { products } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
+import BrochureModalButton from "@/components/BrochureModalButton";
 
 export const metadata = {
   title: "TimberSouq - Premium Timber & Wood Products",
@@ -109,6 +110,7 @@ export default function HomePage() {
             >
               View Products
             </Link>
+            <BrochureModalButton />
           </div>
         </div>
 
