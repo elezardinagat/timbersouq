@@ -16,7 +16,7 @@ import BrochureShowcase from "@/components/BrochureShowcase";
 export const metadata = {
   title: "TimberSouq - Premium Timber & Wood Products",
   icons: {
-    icon: "../public/favicon/favicon-32x32.png", // or "/icon.svg"
+    icon: "/favicon/favicon-32x32.png",
     apple: "/favicon/apple-touch-icon.png",
   },
 };

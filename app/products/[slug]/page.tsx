@@ -42,6 +42,10 @@ export default function ProductDetailPage({ params }: Props) {
     notFound();
   }
 
+  const productImageUrl = product.image.startsWith("http")
+    ? product.image
+    : `${basePath}${product.image}`;
+
   return (
     <div className="pt-20">
       {/* Back Button */}
@@ -64,7 +68,7 @@ export default function ProductDetailPage({ params }: Props) {
             <div
               className="w-full h-72 lg:h-80 rounded-xl bg-gray-200 shadow-lg overflow-hidden border border-white/10"
               style={{
-                backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.4)), url(${product.image})`,
+                backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.4)), url(${productImageUrl})`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
