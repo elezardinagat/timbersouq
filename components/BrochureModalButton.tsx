@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, Download, X } from "lucide-react";
+import { BookOpen, ExternalLink, X } from "lucide-react";
 
 export default function BrochureModalButton() {
   const [isMounted, setIsMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [isAnimatingIn, setIsAnimatingIn] = useState(false);
   const closeTimerRef = useRef<number | null>(null);
-  const brochureUrl = "/images/Timber Souq Brochure 2026.pdf";
+  const brochureEmbedUrl = "https://heyzine.com/flip-book/c53c79409c.html";
 
   useEffect(() => {
     setIsMounted(true);
@@ -86,23 +86,24 @@ export default function BrochureModalButton() {
                 <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-black/18 to-transparent" />
 
                 <div className="flex h-full flex-col bg-[#f6f3eb]">
-                  <div className="flex items-center justify-between border-b border-white/10 bg-timber-dark-brown px-4 py-3 text-white shadow-lg sm:px-5">
+                  <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-timber-dark-brown via-[#5e4630] to-timber-dark-brown px-4 py-3 text-white shadow-lg sm:px-5">
                     <div>
                       <h3 className="font-semibold text-lg">
-                        Timber Souq 2026 Brochure
+                        Timber Souq Booklet
                       </h3>
                       <p className="text-sm text-white/80">
-                        Browse our latest product booklet in full screen
+                        Immersive flip-book experience in full view
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
                       <a
-                        href={brochureUrl}
-                        download
+                        href={brochureEmbedUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center rounded-md border border-white/30 bg-white/10 px-3 py-2 text-sm font-medium transition hover:bg-white/20"
                       >
-                        <Download className="mr-2 h-4 w-4" />
-                        Download
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        Open Tab
                       </a>
                       <button
                         type="button"
@@ -116,11 +117,14 @@ export default function BrochureModalButton() {
                   </div>
 
                   <div className="flex-1 min-h-0 bg-[#e6e0d2] p-1 sm:p-3">
-                    <div className="h-full w-full overflow-hidden border border-[#c9c2b2] bg-white shadow-inner sm:rounded-md">
+                    <div className="h-full w-full overflow-hidden border border-[#c9c2b2] bg-white shadow-2xl sm:rounded-md">
                       <iframe
-                        src={brochureUrl}
-                        title="Timber Souq Brochure 2026"
-                        className="h-full w-full"
+                        src={brochureEmbedUrl}
+                        title="Timber Souq Brochure Booklet"
+                        allowFullScreen
+                        allow="autoplay; fullscreen; clipboard-write"
+                        scrolling="no"
+                        className="fp-iframe h-full w-full border border-[lightgray]"
                       />
                     </div>
                   </div>
@@ -140,7 +144,7 @@ export default function BrochureModalButton() {
         className="inline-flex items-center justify-center border-2 border-white/80 bg-white/10 text-white px-8 py-4 rounded-md hover:bg-white hover:text-timber-dark-brown transition-all duration-300 font-semibold text-lg backdrop-blur-sm hover:shadow-xl hover:scale-[1.02]"
       >
         <BookOpen className="mr-2 h-5 w-5" />
-        View Brochure
+        Open Brochure Booklet
       </button>
 
       {modal}

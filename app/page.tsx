@@ -11,6 +11,7 @@ import {
 import { products } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 import BrochureModalButton from "@/components/BrochureModalButton";
+import BrochureShowcase from "@/components/BrochureShowcase";
 
 export const metadata = {
   title: "TimberSouq - Premium Timber & Wood Products",
@@ -121,6 +122,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <BrochureShowcase />
 
       {/* About Section */}
       <section className="py-20 px-4 bg-white">
