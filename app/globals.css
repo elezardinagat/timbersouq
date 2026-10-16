@@ -155,10 +155,42 @@
         will-change: transform;
     }
 
+    .expo-gallery-card {
+        opacity: 0;
+        transform: translateY(16px);
+        animation: expoGalleryEnter 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .expo-gallery-image {
+        clip-path: inset(0 round 3px);
+    }
+
+    .expo-lightbox {
+        animation: expoLightboxEnter 180ms ease-out both;
+    }
+
+    @keyframes expoGalleryEnter {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes expoLightboxEnter {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .brochure-reveal,
         .brochure-reveal.is-visible,
-        .brochure-frame-tilt {
+        .brochure-frame-tilt,
+        .expo-gallery-card,
+        .expo-lightbox {
             opacity: 1;
             transform: none;
             transition: none;
