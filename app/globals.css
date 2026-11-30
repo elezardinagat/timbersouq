@@ -198,6 +198,126 @@
         }
     }
 
+    /* ---------- UAE National Day hero ---------- */
+    .nd-kenburns {
+        transform-origin: 50% 30%;
+        animation: ndKenBurns 32s ease-in-out infinite alternate;
+        will-change: transform;
+    }
+
+    @keyframes ndKenBurns {
+        from {
+            transform: scale(1.02) translate3d(0, 0, 0);
+        }
+        to {
+            transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+        }
+    }
+
+    /* Word-by-word headline reveal */
+    .nd-mask {
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: bottom;
+        padding: 0.04em 0.02em 0.12em;
+        margin-bottom: -0.08em;
+    }
+
+    .nd-rise {
+        display: inline-block;
+        transform: translateY(115%);
+        opacity: 0;
+        animation: ndRise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation-delay: var(--d, 0s);
+    }
+
+    @keyframes ndRise {
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .nd-fade {
+        opacity: 0;
+        transform: translateY(16px);
+        animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation-delay: var(--d, 0s);
+    }
+
+    .nd-gold {
+        color: #f6c75b; /* fallback */
+        background: linear-gradient(180deg, #fff1c7 0%, #f6c75b 55%, #e0a93b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .nd-outline {
+        font-size: clamp(14rem, 42vw, 34rem);
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(246, 199, 91, 0.16);
+        letter-spacing: -0.04em;
+    }
+
+    /* Short accent line under the headline: flag colours + travelling shine */
+    .nd-ribbon {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #ef3340 0 25%, #00843d 25% 50%, #ffffff 50% 75%, #0b0b0b 75% 100%);
+        box-shadow: 0 0 18px rgba(246, 199, 91, 0.35);
+    }
+
+    .nd-ribbon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        background: linear-gradient(90deg, transparent, rgba(255, 236, 180, 0.9), transparent);
+        transform: translateX(-120%);
+        animation: ndShine 3.2s ease-in-out 1.8s infinite;
+    }
+
+    @keyframes ndShine {
+        to {
+            transform: translateX(320%);
+        }
+    }
+
+    /* Full-width band at the bottom edge, gently scrolling */
+    .nd-ribbon-band {
+        background: repeating-linear-gradient(
+            90deg,
+            #ef3340 0 90px,
+            #00843d 90px 180px,
+            #ffffff 180px 270px,
+            #0b0b0b 270px 360px
+        );
+        animation: ndBand 14s linear infinite;
+    }
+
+    @keyframes ndBand {
+        to {
+            background-position: 360px 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .nd-kenburns,
+        .nd-rise,
+        .nd-fade,
+        .nd-ribbon::after,
+        .nd-ribbon-band {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+
+        .nd-ribbon::after {
+            display: none;
+        }
+    }
+
     /* Product card shine effect */
     .product-card-shine {
         position: relative;
